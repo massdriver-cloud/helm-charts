@@ -8,6 +8,8 @@ appVersion: 2.8.0
 annotations:
   artifacthub.io/changes: |
     - kind: added
+      description: Instance secrets, event destination credentials, integration credentials and resource payloads are encrypted at rest with per-organization keys; no setup is needed. Back up Postgres and the Massdriver bucket together, and restore plaintext values before rolling back to 2.7.0 or earlier. See https://docs.massdriver.cloud/platform-operations/self-hosted/secret-encryption
+    - kind: added
       description: Each deployment accepts attestations; Massdriver reads SARIF compliance findings and CycloneDX inventories from them and generates each completed deployment's provenance.
     - kind: added
       description: The stash, a key-value store on projects, environments, components, instances and deployments, with well-known md/v1/ keys that drive widgets.
