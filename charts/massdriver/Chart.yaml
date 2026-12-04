@@ -2,57 +2,83 @@ apiVersion: v2
 name: massdriver
 description: Helm chart for deploying Massdriver
 type: application
-version: 0.4.0
-appVersion: 2.7.0
+version: 0.5.0
+appVersion: 2.8.0
 
 annotations:
   artifacthub.io/changes: |
     - kind: added
-      description: Event destinations send audit log events to HTTP endpoints, managed through the V2 API.
+      description: Each deployment accepts attestations; Massdriver reads SARIF compliance findings and CycloneDX inventories from them and generates each completed deployment's provenance.
     - kind: added
-      description: Move an instance to an environment in another project with the moveInstance mutation.
-    - kind: changed
-      description: Audit log events are recorded under V2 event names and store the entity's attributes; event data keys context and resource are now actor and entity.
-    - kind: changed
-      description: Every organization member can see the organization's member list.
-    - kind: changed
-      description: Removing an organization member now requires the new organization:manageMembers action, which existing policies with organization:manageProfile are given during the upgrade.
-    - kind: changed
-      description: When an instance's bundle version leaves a link's version range, its connections are moved to a matching link or removed.
+      description: The stash, a key-value store on projects, environments, components, instances and deployments, with well-known md/v1/ keys that drive widgets.
     - kind: added
-      description: ociRepo tags and release channels accept a channel filter.
+      description: Annotations, per-user notes and widgets pinned to platform entities, through the alpha V2 API.
     - kind: added
-      description: ociRepos can be filtered to the bundles available to a project or to the current user.
+      description: Runtime and application queries show which runtime versions applications and instances use.
     - kind: added
-      description: Environment defaults show the instance that produced a resource and the groups that can view it.
+      description: Slack, ServiceNow and PagerDuty event destinations, with test events and per-adapter configuration schemas.
+    - kind: added
+      description: Event destinations report lag, pending count and hourly delivery counts, and send an event when they fall behind or catch up.
+    - kind: changed
+      description: Event types with internal names are renamed (for example resource.stored is now resource.provisioned and group_invitation.uninvited is now group_invitation.revoked); stored events are renamed during the upgrade.
+    - kind: added
+      description: Integrations report their capabilities and keep a record of each run.
+    - kind: added
+      description: Massdriver shows which of an instance's dependencies changed since its last provision.
+    - kind: added
+      description: A mutation to force-unlock an instance's state.
+    - kind: changed
+      description: Release channel upgrades deploy only running instances.
+    - kind: changed
+      description: When a bundle version turns a dependency from many to one, its connections are removed and the user picks one source.
     - kind: fixed
-      description: The repository list and canvas show the icon and description from a resource type's newest version.
+      description: A refused deploy no longer saves the submitted params on the instance.
     - kind: fixed
-      description: connection.deleted events are sent after the change is saved.
+      description: Steps still running when a deployment ends are set to canceled or failed.
     - kind: fixed
-      description: New organizations start on the selected default tags.
+      description: A cloud alarm changing state no longer overwrites the alarm definition a bundle registered.
+    - kind: added
+      description: Instance.deployedVersion and Instance.lastAppliedVersion, and deployment filters by ID prefix and created time.
+    - kind: added
+      description: Policy condition typeahead for md-* attribute values, with the number of instances each matches.
+    - kind: added
+      description: See what one group can do on each environment and instance, and which bundles produce and consume a resource type.
+    - kind: added
+      description: md-organization is available as an opt-in default tag.
+    - kind: added
+      description: Users can set their first and last name unless SCIM provisions their account.
     - kind: changed
-      description: Listing instances loads resources and dependencies in batches.
+      description: Cost summaries are returned per currency.
     - kind: added
-      description: "UI: The environment graph can show the full external resource chain."
+      description: MD_AUDIT_LOG_RETENTION_DAYS drops audit log events older than that many days.
     - kind: added
-      description: "UI: Move an instance to another project, with a reminder to redeploy it."
-    - kind: added
-      description: "UI: A canvas toggle hides initialized and decommissioned instances."
+      description: Settings for how much background work each pod runs at once; defaults match previous behavior.
     - kind: changed
-      description: "UI: The bundles drawer lists project bundles and your own bundles separately."
-    - kind: added
-      description: "UI: Audit log entries show the credential used and the entity's attributes."
+      description: With an OTLP endpoint set, Massdriver exports errored and slow traces and 1 in OTEL_TRACES_KEEP_ONE_IN (default 4) of the rest.
     - kind: changed
-      description: "UI: A repository whose published versions aren't in use can be deleted."
+      description: Environment diagrams, costs and dependency resolution load in fewer queries.
+    - kind: added
+      description: "UI: The Constellation, a live environment map with costs, PNG export, a tour, and event replay with post-mortem write-ups."
+    - kind: added
+      description: "UI: Deployments show a compliance badge and pass/fail bar, and plan-scan findings appear inline in the bundle file browser."
+    - kind: added
+      description: "UI: Provenance and attested compliance widgets, and an Inventory tab with full cloud IDs."
+    - kind: changed
+      description: "UI: The instance Metadata tab is now Signals, showing stash values, notes, custom signals and widgets."
+    - kind: added
+      description: "UI: Runtime catalog and version adoption, and runtimes on bundles and instances."
+    - kind: added
+      description: "UI: Environment on-call and leaderboard cards, scorecards, and instance links."
+    - kind: added
+      description: "UI: The environment canvas highlights an alarm's blast radius and marks dependencies changed since the last deploy."
+    - kind: added
+      description: "UI: A notification bell for deployment notices and new projects and environments."
+    - kind: added
+      description: "UI: Event destinations tab in Organization Settings with lag and 24-hour delivery charts."
+    - kind: added
+      description: "UI: Integration run records."
     - kind: fixed
-      description: "UI: The edit attribute form shows its current values when it first opens."
-    - kind: changed
-      description: Argo Workflows subchart updated from 0.47.5 to 2.0.18 (Argo Workflows v3.7.11 to v4.1.6), which fixes failed workflows getting stuck on the artifact-gc finalizer. CRDs are now installed by a pre-upgrade hook Job.
-    - kind: added
-      description: A workflow-executor ServiceAccount, bound to Argo's workflow Role, that Massdriver 2.7.0 runs Argo's init and wait containers as.
-    - kind: added
-      description: provisioner.artifactGC.serviceAccountName sets the service account Argo's artifact GC pods run as. It defaults to the provisioner service account.
+      description: "UI: Parameter defaults that use $ref are applied correctly."
 
 dependencies:
   - name: argo-workflows
