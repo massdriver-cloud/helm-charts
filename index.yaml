@@ -180,6 +180,99 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: added
+          description: Instance secrets, event destination credentials, integration credentials and resource payloads are encrypted at rest with per-organization keys; no setup is needed. Back up Postgres and the Massdriver bucket together, and restore plaintext values before rolling back to 2.7.0 or earlier. See https://docs.massdriver.cloud/platform-operations/self-hosted/secret-encryption
+        - kind: added
+          description: Each deployment accepts attestations; Massdriver reads SARIF compliance findings and CycloneDX inventories from them and generates each completed deployment's provenance.
+        - kind: added
+          description: The stash, a key-value store on projects, environments, components, instances and deployments, with well-known md/v1/ keys that drive widgets.
+        - kind: added
+          description: Annotations, per-user notes and widgets pinned to platform entities, through the alpha V2 API.
+        - kind: added
+          description: Runtime and application queries show which runtime versions applications and instances use.
+        - kind: added
+          description: Slack, ServiceNow and PagerDuty event destinations, with test events and per-adapter configuration schemas.
+        - kind: added
+          description: Event destinations report lag, pending count and hourly delivery counts, and send an event when they fall behind or catch up.
+        - kind: changed
+          description: Event types with internal names are renamed (for example resource.stored is now resource.provisioned and group_invitation.uninvited is now group_invitation.revoked); stored events are renamed during the upgrade.
+        - kind: added
+          description: Integrations report their capabilities and keep a record of each run.
+        - kind: added
+          description: Massdriver shows which of an instance's dependencies changed since its last provision.
+        - kind: added
+          description: A mutation to force-unlock an instance's state.
+        - kind: changed
+          description: Release channel upgrades deploy only running instances.
+        - kind: changed
+          description: When a bundle version turns a dependency from many to one, its connections are removed and the user picks one source.
+        - kind: fixed
+          description: A refused deploy no longer saves the submitted params on the instance.
+        - kind: fixed
+          description: Steps still running when a deployment ends are set to canceled or failed.
+        - kind: fixed
+          description: A cloud alarm changing state no longer overwrites the alarm definition a bundle registered.
+        - kind: added
+          description: Instance.deployedVersion and Instance.lastAppliedVersion, and deployment filters by ID prefix, created time and compliance failures.
+        - kind: added
+          description: Policy condition typeahead for md-* attribute values, with the number of instances each matches.
+        - kind: added
+          description: See what one group can do on each environment and instance, and which bundles produce and consume a resource type.
+        - kind: added
+          description: md-organization is available as an opt-in default tag.
+        - kind: added
+          description: Users can set their first and last name unless SCIM provisions their account.
+        - kind: changed
+          description: Cost summaries are returned per currency.
+        - kind: changed
+          description: With an OTLP endpoint set, Massdriver exports every trace with an error or that takes at least 1 second, and 1 in 4 of the rest.
+        - kind: changed
+          description: Environment diagrams, costs and dependency resolution load in fewer queries.
+        - kind: added
+          description: "UI: The Constellation, a live environment map with costs, PNG export, a tour, and event replay with post-mortem write-ups."
+        - kind: added
+          description: "UI: Deployments show a compliance badge and pass/fail bar, and plan-scan findings appear inline in the bundle file browser."
+        - kind: added
+          description: "UI: The file viewer highlights Terraform, Bicep, shell scripts and Dockerfiles."
+        - kind: added
+          description: "UI: Provenance and attested compliance widgets, and an Inventory tab with full cloud IDs."
+        - kind: changed
+          description: "UI: The instance Metadata tab is now Signals, showing stash values, notes, custom signals and widgets."
+        - kind: added
+          description: "UI: Runtime catalog and version adoption, and runtimes on bundles and instances."
+        - kind: added
+          description: "UI: Environment on-call and leaderboard cards, scorecards, and instance links."
+        - kind: added
+          description: "UI: The environment canvas highlights an alarm's blast radius and marks dependencies changed since the last deploy."
+        - kind: added
+          description: "UI: A notification bell for deployment notices and new projects and environments."
+        - kind: added
+          description: "UI: Event destinations tab in Organization Settings with lag and 24-hour delivery charts."
+        - kind: added
+          description: "UI: Integration run records."
+        - kind: fixed
+          description: "UI: Parameter defaults that use $ref are applied correctly."
+    apiVersion: v2
+    appVersion: 2.8.0
+    created: "2026-12-04T23:27:57.164656135Z"
+    dependencies:
+    - condition: argo-workflows.enabled
+      name: argo-workflows
+      repository: https://argoproj.github.io/argo-helm
+      version: 2.0.18
+    - condition: minio.enabled
+      name: minio
+      repository: file://subcharts/minio
+      version: 5.4.0
+    description: Helm chart for deploying Massdriver
+    digest: 73f9d64e3597499c162b72d67a3766bb902dae292b5a31d872e3bd655a3ee807
+    name: massdriver
+    type: application
+    urls:
+    - https://github.com/massdriver-cloud/helm-charts/releases/download/massdriver-0.4.1/massdriver-0.4.1.tgz
+    version: 0.4.1
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
           description: Event destinations send audit log events to HTTP endpoints, managed through the V2 API.
         - kind: added
           description: Move an instance to an environment in another project with the moveInstance mutation.
@@ -1863,4 +1956,4 @@ entries:
     urls:
     - https://github.com/massdriver-cloud/helm-charts/releases/download/ruby-on-rails-0.2.0/ruby-on-rails-0.2.0.tgz
     version: 0.2.0
-generated: "2026-11-20T23:18:52.818154688Z"
+generated: "2026-12-04T23:27:57.165094334Z"
