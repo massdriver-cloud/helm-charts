@@ -2,7 +2,7 @@ apiVersion: v2
 name: massdriver
 description: Helm chart for deploying Massdriver
 type: application
-version: 0.5.0
+version: 0.4.1
 appVersion: 2.8.0
 
 annotations:

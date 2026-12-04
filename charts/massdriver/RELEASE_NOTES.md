@@ -1,4 +1,4 @@
-# Massdriver Chart 0.5.0
+# Massdriver Chart 0.4.1
 
 **Massdriver:** 2.8.0 · **UI:** 2.2.0
 
