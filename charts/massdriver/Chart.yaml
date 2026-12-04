@@ -40,7 +40,7 @@ annotations:
     - kind: fixed
       description: A cloud alarm changing state no longer overwrites the alarm definition a bundle registered.
     - kind: added
-      description: Instance.deployedVersion and Instance.lastAppliedVersion, and deployment filters by ID prefix and created time.
+      description: Instance.deployedVersion and Instance.lastAppliedVersion, and deployment filters by ID prefix, created time and compliance failures.
     - kind: added
       description: Policy condition typeahead for md-* attribute values, with the number of instances each matches.
     - kind: added
@@ -59,6 +59,8 @@ annotations:
       description: "UI: The Constellation, a live environment map with costs, PNG export, a tour, and event replay with post-mortem write-ups."
     - kind: added
       description: "UI: Deployments show a compliance badge and pass/fail bar, and plan-scan findings appear inline in the bundle file browser."
+    - kind: added
+      description: "UI: The file viewer highlights Terraform, Bicep, shell scripts and Dockerfiles."
     - kind: added
       description: "UI: Provenance and attested compliance widgets, and an Inventory tab with full cloud IDs."
     - kind: changed

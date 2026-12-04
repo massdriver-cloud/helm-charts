@@ -23,7 +23,7 @@ This release ships Massdriver 2.8.0 and UI 2.2.0 with per-organization encryptio
 - **Steps finish when their deployment ends.** Steps still running when a deployment ends are set to canceled or failed.
 - **Alarm definitions stay as registered.** A cloud alarm changing state no longer overwrites the name, statistic and threshold a bundle registered, so alarms no longer show as drift.
 - **Instance versions.** `Instance.deployedVersion` returns the last completed provision, and `Instance.lastAppliedVersion` returns the last provision that ran.
-- **Deployment filters.** The V2 deployments query filters by deployment ID prefix and created time.
+- **Deployment and instance filters.** The V2 deployments query filters by deployment ID prefix, created time and compliance failures, and the V2 instances query filters by instance ID prefix and by deployments.
 - **Policy condition typeahead.** Suggests `md-*` attribute values for policy conditions and counts the instances each value matches.
 - **Group access view.** See what one group can do on each environment and instance.
 - **Resource type producers and consumers.** See the bundles that produce and consume a resource type.
@@ -39,8 +39,9 @@ This release ships Massdriver 2.8.0 and UI 2.2.0 with per-organization encryptio
 ## UI 2.2.0
 
 - **The Constellation.** A live map of your environments that grows as you explore, with environment costs, a search and view options it remembers, PNG export, a tour, and a replay of events you can scrub through. From a replay you can write up an alarm as a post-mortem.
-- **Compliance and attestations.** Deployments show a compliance badge and a pass/fail bar with the failed rules and each scanner's pass, fail and suppressed counts. Plan-scan findings appear inline in the bundle file browser, pointing at their lines, resource and rule guide, with a picker to search, filter and choose the deployment.
-- **Provenance and inventory.** Widgets show a deployment's provenance and attested compliance, and an Inventory tab lists an instance's cloud resources with full cloud IDs.
+- **Compliance and attestations.** Deployments show a compliance badge and a pass/fail bar with the failed rules and each scanner's pass, fail and suppressed counts, and the deployment modal links to the findings. Plan-scan findings appear inline in the bundle file browser, pointing at their lines, resource and rule guide. Pick the instance, then a failing deployment, to see its findings.
+- **Provenance and inventory.** Widgets show a deployment's provenance and attested compliance, and an Inventory tab lists an instance's cloud resources with full, highlighted cloud IDs.
+- **Syntax highlighting.** The file viewer highlights Terraform, Bicep, shell scripts and Dockerfiles.
 - **Signals, stash and widgets.** The instance Metadata tab is now Signals, showing stash values, notes, custom signals and widgets. Scorecards, health and freshness appear on canvas cards, and the canvas shows where widgets can go.
 - **Runtimes.** Runtime catalog, version adoption colored by how many majors behind each version is, and runtimes on bundles and instances.
 - **Environment on-call and leaderboard cards**, and links on instances.
