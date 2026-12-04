@@ -31,9 +31,7 @@ This release ships Massdriver 2.8.0 and UI 2.2.0 with per-organization encryptio
 - **Edit your name.** Users can set their first and last name, unless their account is provisioned through SCIM.
 - **Costs per currency.** Cost summaries are returned per currency, and AWS cost reports are streamed and look up tags in each resource's region.
 - **UI notices.** New projects, environments and deployments show notices in the UI.
-- **Audit log retention.** Set `MD_AUDIT_LOG_RETENTION_DAYS` to drop audit log events older than that many days. Unset, every event is kept.
-- **Background work settings.** `MD_ENVIRONMENT_DEPLOY_CONCURRENCY`, `MD_EVENT_DESTINATIONS_DELIVERY_CONCURRENCY`, `MD_INTEGRATION_RUN_CONCURRENCY` and `MD_DEPLOYMENT_LOG_COMPACTION_CONCURRENCY` set how much background work each pod runs at once. The defaults match previous behavior.
-- **Trace sampling.** When an OTLP endpoint is set, Massdriver exports traces with errors, traces slower than `OTEL_TRACES_SLOW_MS` (default 1000), and 1 in `OTEL_TRACES_KEEP_ONE_IN` (default 4) of the rest. Set `OTEL_TRACES_KEEP_ONE_IN` to 1 to export every trace. GraphQL subscription deliveries and background jobs are traced, and events carry W3C trace context.
+- **Trace sampling.** When an OTLP endpoint is set, Massdriver exports every trace with an error or that takes at least 1 second, and 1 in 4 of the rest. GraphQL subscription deliveries and background jobs are traced, and events carry W3C trace context.
 - **Faster queries.** Environment diagram and Constellation data, environment costs, dependency resolution and caller policies load in fewer queries.
 - **Idle websocket connections close after 2 minutes.**
 - **Maintenance:** dependency updates.

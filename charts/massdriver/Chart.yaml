@@ -51,12 +51,8 @@ annotations:
       description: Users can set their first and last name unless SCIM provisions their account.
     - kind: changed
       description: Cost summaries are returned per currency.
-    - kind: added
-      description: MD_AUDIT_LOG_RETENTION_DAYS drops audit log events older than that many days.
-    - kind: added
-      description: Settings for how much background work each pod runs at once; defaults match previous behavior.
     - kind: changed
-      description: With an OTLP endpoint set, Massdriver exports errored and slow traces and 1 in OTEL_TRACES_KEEP_ONE_IN (default 4) of the rest.
+      description: With an OTLP endpoint set, Massdriver exports every trace with an error or that takes at least 1 second, and 1 in 4 of the rest.
     - kind: changed
       description: Environment diagrams, costs and dependency resolution load in fewer queries.
     - kind: added
