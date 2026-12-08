@@ -1,8 +1,8 @@
 # Massdriver Chart 0.4.2
 
-**Massdriver:** 2.9.0 · **UI:** 2.2.0
+**Massdriver:** 2.9.0 · **UI:** 2.2.1
 
-This release ships Massdriver 2.9.0 with fixes to AWS cost reports.
+This release ships Massdriver 2.9.0 and UI 2.2.1 with fixes to AWS cost reports.
 
 ## Massdriver 2.9.0
 
@@ -14,8 +14,14 @@ This release ships Massdriver 2.9.0 with fixes to AWS cost reports.
 - **`Deployment.rollbackOf`.** The V2 API returns the deployment that a rollback came from.
 - **Adding a member to a group.** An organization member who is in no group is added to the group directly, instead of getting an invitation.
 - **Inventory cloud IDs.** An inventory resource's cloud ID comes only from its CycloneDX `bom-ref`.
+- **Integration run summary.** `IntegrationRun.message` is now `IntegrationRun.summary` in the V2 API. It holds a failed run's error or what a successful run attributed.
+
+## UI 2.2.1
+
+- **Integration runs.** A run's result shows in a Summary column instead of an Error column.
 
 ## Upgrading
 
+- `IntegrationRun.message` is removed from the V2 API. Clients must select `summary`.
 - The AWS cost integration's IAM role or user needs `tag:GetResources`. The integration module grants it.
 - AWS costs are attributed only to resources tagged `md-instance`. Organizations that still use the legacy default tags tag resources only with `md-package`, and get no AWS costs.

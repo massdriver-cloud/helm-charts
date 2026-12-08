@@ -320,7 +320,7 @@ ui:
   image:
     repository: massdrivercloud/massdriver-ui
     pullPolicy: IfNotPresent
-    tag: "2.2.0"
+    tag: "2.2.1"
 
   port: 3000
 
