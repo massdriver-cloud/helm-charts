@@ -2,83 +2,29 @@ apiVersion: v2
 name: massdriver
 description: Helm chart for deploying Massdriver
 type: application
-version: 0.4.1
-appVersion: 2.8.0
+version: 0.4.2
+appVersion: 2.9.0
 
 annotations:
   artifacthub.io/changes: |
-    - kind: added
-      description: Instance secrets, event destination credentials, integration credentials and resource payloads are encrypted at rest with per-organization keys; no setup is needed. Back up Postgres and the Massdriver bucket together, and restore plaintext values before rolling back to 2.7.0 or earlier. See https://docs.massdriver.cloud/platform-operations/self-hosted/secret-encryption
-    - kind: added
-      description: Each deployment accepts attestations; Massdriver reads SARIF compliance findings and CycloneDX inventories from them and generates each completed deployment's provenance.
-    - kind: added
-      description: The stash, a key-value store on projects, environments, components, instances and deployments, with well-known md/v1/ keys that drive widgets.
-    - kind: added
-      description: Annotations, per-user notes and widgets pinned to platform entities, through the alpha V2 API.
-    - kind: added
-      description: Runtime and application queries show which runtime versions applications and instances use.
-    - kind: added
-      description: Slack, ServiceNow and PagerDuty event destinations, with test events and per-adapter configuration schemas.
-    - kind: added
-      description: Event destinations report lag, pending count and hourly delivery counts, and send an event when they fall behind or catch up.
-    - kind: changed
-      description: Event types with internal names are renamed (for example resource.stored is now resource.provisioned and group_invitation.uninvited is now group_invitation.revoked); stored events are renamed during the upgrade.
-    - kind: added
-      description: Integrations report their capabilities and keep a record of each run.
-    - kind: added
-      description: Massdriver shows which of an instance's dependencies changed since its last provision.
-    - kind: added
-      description: A mutation to force-unlock an instance's state.
-    - kind: changed
-      description: Release channel upgrades deploy only running instances.
-    - kind: changed
-      description: When a bundle version turns a dependency from many to one, its connections are removed and the user picks one source.
     - kind: fixed
-      description: A refused deploy no longer saves the submitted params on the instance.
+      description: AWS cost reports attribute resources that the report names by ID or bucket name, and price Savings Plan and Reserved Instance usage at its effective cost.
     - kind: fixed
-      description: Steps still running when a deployment ends are set to canceled or failed.
+      description: AWS cost reports read md-instance from the cost allocation column and look up resources with no value there through the tagging API. The md-package column is no longer read.
+    - kind: changed
+      description: An AWS cost report is found at any path in its bucket, and last month's report is read again during the first 5 days of a month.
+    - kind: changed
+      description: A failed AWS tag lookup fails the run, and each successful run records how much cost it attributed and how many resources have no md-instance tag.
+    - kind: added
+      description: Creating, changing, enabling, disabling and deleting an integration is recorded as an event.
+    - kind: added
+      description: Deployment.rollbackOf in the V2 API.
     - kind: fixed
-      description: A cloud alarm changing state no longer overwrites the alarm definition a bundle registered.
-    - kind: added
-      description: Instance.deployedVersion and Instance.lastAppliedVersion, and deployment filters by ID prefix, created time and compliance failures.
-    - kind: added
-      description: Policy condition typeahead for md-* attribute values, with the number of instances each matches.
-    - kind: added
-      description: See what one group can do on each environment and instance, and which bundles produce and consume a resource type.
-    - kind: added
-      description: md-organization is available as an opt-in default tag.
-    - kind: added
-      description: Users can set their first and last name unless SCIM provisions their account.
-    - kind: changed
-      description: Cost summaries are returned per currency.
-    - kind: changed
-      description: With an OTLP endpoint set, Massdriver exports every trace with an error or that takes at least 1 second, and 1 in 4 of the rest.
-    - kind: changed
-      description: Environment diagrams, costs and dependency resolution load in fewer queries.
-    - kind: added
-      description: "UI: The Constellation, a live environment map with costs, PNG export, a tour, and event replay with post-mortem write-ups."
-    - kind: added
-      description: "UI: Deployments show a compliance badge and pass/fail bar, and plan-scan findings appear inline in the bundle file browser."
-    - kind: added
-      description: "UI: The file viewer highlights Terraform, Bicep, shell scripts and Dockerfiles."
-    - kind: added
-      description: "UI: Provenance and attested compliance widgets, and an Inventory tab with full cloud IDs."
-    - kind: changed
-      description: "UI: The instance Metadata tab is now Signals, showing stash values, notes, custom signals and widgets."
-    - kind: added
-      description: "UI: Runtime catalog and version adoption, and runtimes on bundles and instances."
-    - kind: added
-      description: "UI: Environment on-call and leaderboard cards, scorecards, and instance links."
-    - kind: added
-      description: "UI: The environment canvas highlights an alarm's blast radius and marks dependencies changed since the last deploy."
-    - kind: added
-      description: "UI: A notification bell for deployment notices and new projects and environments."
-    - kind: added
-      description: "UI: Event destinations tab in Organization Settings with lag and 24-hour delivery charts."
-    - kind: added
-      description: "UI: Integration run records."
+      description: Adding an organization member who is in no group to a group adds them directly instead of sending an invitation.
     - kind: fixed
-      description: "UI: Parameter defaults that use $ref are applied correctly."
+      description: An inventory resource's cloud ID comes only from its CycloneDX bom-ref.
+    - kind: fixed
+      description: "UI: Integration run messages show in a Message column instead of an Error column."
 
 dependencies:
   - name: argo-workflows
