@@ -23,10 +23,8 @@ annotations:
       description: Adding an organization member who is in no group to a group adds them directly instead of sending an invitation.
     - kind: fixed
       description: An inventory resource's cloud ID comes only from its CycloneDX bom-ref.
-    - kind: changed
-      description: IntegrationRun.message is now IntegrationRun.summary in the V2 API. A client that selects message gets a validation error.
     - kind: fixed
-      description: "UI: Integration run results show in a Summary column instead of an Error column."
+      description: "UI: Integration run messages show in a Message column instead of an Error column."
 
 dependencies:
   - name: argo-workflows
