@@ -18,4 +18,4 @@ This release ships Massdriver 2.9.0 with fixes to AWS cost reports.
 ## Upgrading
 
 - The AWS cost integration's IAM role or user needs `tag:GetResources`. The integration module grants it.
-- AWS costs are attributed only to resources tagged `md-instance`. Resources tagged only with the legacy `md-package` get no costs until their instance is deployed again.
+- AWS costs are attributed only to resources tagged `md-instance`. Organizations that still use the legacy default tags tag resources only with `md-package`, and get no AWS costs.
