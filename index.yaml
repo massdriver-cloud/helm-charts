@@ -179,6 +179,45 @@ entries:
   massdriver:
   - annotations:
       artifacthub.io/changes: |
+        - kind: fixed
+          description: AWS cost reports attribute resources that the report names by ID or bucket name, and price Savings Plan and Reserved Instance usage at its effective cost.
+        - kind: fixed
+          description: AWS cost reports read md-instance from the cost allocation column and look up resources with no value there through the tagging API. The md-package column is no longer read.
+        - kind: changed
+          description: An AWS cost report is found at any path in its bucket, and last month's report is read again during the first 5 days of a month.
+        - kind: changed
+          description: A failed AWS tag lookup fails the run, and each successful run records how much cost it attributed and how many resources have no md-instance tag.
+        - kind: added
+          description: Creating, changing, enabling, disabling and deleting an integration is recorded as an event.
+        - kind: added
+          description: Deployment.rollbackOf in the V2 API.
+        - kind: fixed
+          description: Adding an organization member who is in no group to a group adds them directly instead of sending an invitation.
+        - kind: fixed
+          description: An inventory resource's cloud ID comes only from its CycloneDX bom-ref.
+        - kind: fixed
+          description: "UI: Integration run messages show in a Message column instead of an Error column."
+    apiVersion: v2
+    appVersion: 2.9.0
+    created: "2026-12-08T19:24:48.551341437Z"
+    dependencies:
+    - condition: argo-workflows.enabled
+      name: argo-workflows
+      repository: https://argoproj.github.io/argo-helm
+      version: 2.0.18
+    - condition: minio.enabled
+      name: minio
+      repository: file://subcharts/minio
+      version: 5.4.0
+    description: Helm chart for deploying Massdriver
+    digest: 7fee3761fd0d96bff4ec4d4ba61775c2195293c68daa406b585db4d3520eea93
+    name: massdriver
+    type: application
+    urls:
+    - https://github.com/massdriver-cloud/helm-charts/releases/download/massdriver-0.4.2/massdriver-0.4.2.tgz
+    version: 0.4.2
+  - annotations:
+      artifacthub.io/changes: |
         - kind: added
           description: Instance secrets, event destination credentials, integration credentials and resource payloads are encrypted at rest with per-organization keys; no setup is needed. Back up Postgres and the Massdriver bucket together, and restore plaintext values before rolling back to 2.7.0 or earlier. See https://docs.massdriver.cloud/platform-operations/self-hosted/secret-encryption
         - kind: added
@@ -1956,4 +1995,4 @@ entries:
     urls:
     - https://github.com/massdriver-cloud/helm-charts/releases/download/ruby-on-rails-0.2.0/ruby-on-rails-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-04T23:27:57.165094334Z"
+generated: "2026-12-08T19:24:48.552005948Z"
