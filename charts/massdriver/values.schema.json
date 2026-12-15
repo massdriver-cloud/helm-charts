@@ -37,7 +37,7 @@
           "provider": {
             "type": "string",
             "description": "The name of the OIDC provider",
-            "enum": ["github", "gitlab", "google", "microsoft", "okta"]
+            "enum": ["bitbucket", "github", "gitlab", "google", "microsoft", "okta"]
           },
           "authorizeUrl": {
             "type": "string",

@@ -8,7 +8,7 @@ appVersion: 2.9.0
 annotations:
   artifacthub.io/changes: |
     - kind: added
-      description: The oidc list accepts gitlab as a provider, for GitLab.com and self-managed GitLab. It needs a Massdriver version later than 2.9.0.
+      description: The oidc list accepts gitlab and bitbucket as providers. Both need a Massdriver version later than 2.9.0.
 
 dependencies:
   - name: argo-workflows
