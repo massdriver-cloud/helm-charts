@@ -2,29 +2,13 @@ apiVersion: v2
 name: massdriver
 description: Helm chart for deploying Massdriver
 type: application
-version: 0.4.2
+version: 0.4.3
 appVersion: 2.9.0
 
 annotations:
   artifacthub.io/changes: |
-    - kind: fixed
-      description: AWS cost reports attribute resources that the report names by ID or bucket name, and price Savings Plan and Reserved Instance usage at its effective cost.
-    - kind: fixed
-      description: AWS cost reports read md-instance from the cost allocation column and look up resources with no value there through the tagging API. The md-package column is no longer read.
-    - kind: changed
-      description: An AWS cost report is found at any path in its bucket, and last month's report is read again during the first 5 days of a month.
-    - kind: changed
-      description: A failed AWS tag lookup fails the run, and each successful run records how much cost it attributed and how many resources have no md-instance tag.
     - kind: added
-      description: Creating, changing, enabling, disabling and deleting an integration is recorded as an event.
-    - kind: added
-      description: Deployment.rollbackOf in the V2 API.
-    - kind: fixed
-      description: Adding an organization member who is in no group to a group adds them directly instead of sending an invitation.
-    - kind: fixed
-      description: An inventory resource's cloud ID comes only from its CycloneDX bom-ref.
-    - kind: fixed
-      description: "UI: Integration run messages show in a Message column instead of an Error column."
+      description: The oidc list accepts gitlab as a provider, for GitLab.com and self-managed GitLab. It needs a Massdriver version later than 2.9.0.
 
 dependencies:
   - name: argo-workflows
