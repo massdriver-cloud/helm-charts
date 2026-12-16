@@ -144,7 +144,7 @@ massdriver:
 
   image:
     repository: massdrivercloud/massdriver
-    tag: "2.9.0"
+    tag: "2.10.0"
 
   port: 4000
 
@@ -320,7 +320,7 @@ ui:
   image:
     repository: massdrivercloud/massdriver-ui
     pullPolicy: IfNotPresent
-    tag: "2.2.1"
+    tag: "2.2.2"
 
   port: 3000
 
@@ -361,7 +361,7 @@ ui:
 # OIDC configuration
 oidc: []
   # This is the OIDC configuration for Massdriver. Uncomment and fill in the values below to enable OIDC
-  # Valid providers are "google", "github", "microsoft" and "okta".
+  # Valid providers are "google", "github", "gitlab", "bitbucket", "microsoft" and "okta".
   # - provider: 
   #   authorizeUrl:
   #   tokenUrl:
