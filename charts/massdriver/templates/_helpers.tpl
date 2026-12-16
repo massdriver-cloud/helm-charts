@@ -59,6 +59,31 @@ TLS Secret Name
 {{- end }}
 
 {{/*
+Identity Tokens Secret Name
+*/}}
+{{- define "massdriver.identityTokensSecretName" -}}
+  {{- $default := printf "%s-massdriver-identity-tokens" (include "massdriver.fullname" .) -}}
+  {{- default $default .Values.provisioner.identityTokens.existingSecret -}}
+{{- end }}
+
+{{/*
+Identity tokens are enabled when the user provides an existing secret or a signing key for the chart to put in one
+*/}}
+{{- define "massdriver.identityTokensEnabled" -}}
+  {{- with .Values.provisioner.identityTokens -}}
+    {{- if or .existingSecret .signingKey }}true{{ end -}}
+  {{- end -}}
+{{- end }}
+
+{{/*
+Service account Argo's artifact GC pods run as
+*/}}
+{{- define "massdriver.artifactGCServiceAccountName" -}}
+  {{- $default := printf "%s-provisioner" (include "massdriver.fullname" .) -}}
+  {{- default $default .Values.provisioner.artifactGC.serviceAccountName -}}
+{{- end }}
+
+{{/*
 Protocol to use for links (http or https)
 */}}
 {{- define "massdriver.protocol" -}}

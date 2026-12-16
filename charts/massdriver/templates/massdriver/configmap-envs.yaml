@@ -13,14 +13,31 @@ data:
   DATABASE_SSL: "true"
   FORCE_V2_LOGGING: "true"
   LOG_LEVEL: {{ .Values.massdriver.logLevel | quote }}
-  MD_DEPLOYMENT_QUEUE_API_URL: "http://{{ include "massdriver.fullname" . }}-launch-control.{{ .Release.Namespace }}.svc:{{ toString .Values.launchControl.service.port }}"
   {{- if .Values.massdriver.epmd.enabled }}
   MD_EPMD_CLUSTER_SERVICE: {{ include "massdriver.fullname" . }}-massdriver-epmd.{{ .Release.Namespace }}.svc
   {{- end }}
+  MD_API_URL: {{ include "massdriver.protocol" . }}://{{ .Values.massdriver.apiSubdomain }}.{{ .Values.domain }}
+  MD_DOCS_URL: {{ .Values.massdriver.docsUrl | default "https://docs.massdriver.cloud" | quote }}
   MD_FRONTEND_URL: {{ include "massdriver.protocol" . }}://{{ .Values.massdriver.appSubdomain }}.{{ .Values.domain }}
   MD_METRICS_SERVER_ENABLED: "{{ .Values.massdriver.metrics.enabled }}"
   MD_METRICS_SERVER_PORT: {{ .Values.massdriver.metrics.port | toString | quote }}
   MD_REPOSITORY_BUCKET: {{ .Values.massdriver.blobStorage.massdriverBucket }}
+  MD_PROVISIONER_ARGO_NAMESPACE: {{ .Release.Namespace }}
+  MD_PROVISIONER_EXIT_IMAGE: {{ .Values.provisioner.exitImage }}
+  MD_PROVISIONER_INIT_IMAGE: {{ .Values.provisioner.initImage }}
+  MD_PROVISIONER_LOGGER_IMAGE: {{ .Values.provisioner.loggerImage }}
+  {{- if include "massdriver.identityTokensEnabled" . }}
+  {{- with .Values.provisioner.identityTokens }}
+  {{- if .issuer }}
+  MD_PROVISIONER_OIDC_ISSUER: {{ .issuer | quote }}
+  {{- end }}
+  MD_PROVISIONER_OIDC_TOKEN_TTL_MINUTES: {{ .ttlMinutes | toString | quote }}
+  {{- end }}
+  {{- end }}
+  MD_WORKFLOW_ARTIFACT_GC_SERVICE_ACCOUNT_NAME: {{ include "massdriver.artifactGCServiceAccountName" . }}
+  MD_WORKFLOW_EXECUTOR_SERVICE_ACCOUNT_NAME: {{ include "massdriver.fullname" . }}-workflow-executor
+  MD_PROVISIONER_SERVICE_ACCOUNT_NAME: {{ include "massdriver.fullname" . }}-provisioner
+  MD_SESSION_TTL_HOURS: {{ .Values.massdriver.sessionTtlHours | toString | quote }}
   MIX_ENV: prod
   {{- if .Values.otel.enabled }}
   OTEL_RESOURCE_ATTRIBUTES: {{ .Values.otel.resourceAttributes | quote }}

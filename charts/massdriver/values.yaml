@@ -134,11 +134,17 @@ massdriver:
       clientSecret: ""
       tenantId: ""
 
+  # URL for the documentation link in Massdriver UI. If left blank, the link will use Massdriver documentation (docs.massdriver.cloud)
+  docsUrl: ""
+
+  # How long a user's login session lasts, in hours. Users must log in again after this time, whether they are active or not.
+  sessionTtlHours: 720
+
   replicaCount: 2
 
   image:
     repository: massdrivercloud/massdriver
-    tag: "2.3.0"
+    tag: "2.10.0"
 
   port: 4000
 
@@ -263,76 +269,6 @@ massdriver:
     enabled: true
 
 
-# Launch Control Variables
-launchControl:
-  provisionerOtelEnabled: true
-
-  replicaCount: 2
-
-  image:
-    repository: massdrivercloud/launch-control
-    pullPolicy: IfNotPresent
-    tag: "1.0.7"
-
-  port: 8080
-
-  # Additional environment variables to set on the Launch Control container in the Massdriver deployment
-  # Format is a map of key/value pairs (not the list of name/value objects like Kubernetes uses)
-  # These will be added to the ConfigMap and then mounted into the deployment.
-  additionalEnvs: {}
-
-  resources:
-    limits:
-      cpu: 500m
-      memory: 250Mi
-    requests:
-      cpu: 50m
-      memory: 50Mi
-  
-  livenessProbe: {}
-    # httpGet:
-    #   path: /healthz
-    #   port: http
-  readinessProbe: 
-    failureThreshold: 3
-    httpGet:
-      path: /healthz
-      port: http
-      scheme: HTTP
-    periodSeconds: 10
-    successThreshold: 2
-    timeoutSeconds: 1
-
-  podSecurityContext:
-    fsGroup: 10001
-
-  securityContext:
-    capabilities:
-      drop:
-      - ALL
-    readOnlyRootFilesystem: true
-    runAsNonRoot: true
-    runAsUser: 10001
-    
-  podAnnotations: {}
-
-  podLabels: {}
-
-  nodeSelector: {}
-
-  tolerations: []
-
-  affinity: {}
-
-  serviceAccount:
-    create: true
-    automount: true
-    annotations: {}
-  
-  service:
-    port: 80
-
-
 # Provisioner Variables
 provisioner:
   serviceAccount:
@@ -340,11 +276,51 @@ provisioner:
     automount: true
     annotations: {}
 
+  artifactGC:
+    # Service account Argo's artifact garbage collection pods run as. It needs permission to delete objects from the
+    # artifact repository. Defaults to the provisioner service account. If you set this, the service account must already
+    # exist in the release namespace.
+    serviceAccountName: ""
+
+  # Images for the provisioner init and exit containers. These are executed at the start and end of each deployment workflow.
+  # The logger image runs as a sidecar alongside each provisioning step and streams its logs to Massdriver.
+  # You can override these to use your own custom images if you have special requirements.
+  exitImage: massdrivercloud/provisioner-exit:latest
+  initImage: massdrivercloud/provisioner-init:latest
+  loggerImage: massdrivercloud/provisioner-logger:latest
+
+  # Massdriver can act as an OIDC identity provider for deployments. Each deployment gets signed identity tokens that your cloud
+  # (AWS, GCP, Azure, Vault, Kubernetes) can trust, so provisioners authenticate without long-lived credentials.
+  # This is disabled until a signing key is provided. Once enabled, the discovery documents are served from the API at /.well-known/openid-configuration and /.well-known/jwks.json.
+  identityTokens:
+    # Name of an existing Secret holding the signing key. It must have a "signingKey" key, and may have a "previousPublicKeys" key.
+    # If this is set, signingKey and previousPublicKeys below are ignored.
+    existingSecret: ""
+    # If you aren't using an existing Secret, provide the signingKey (and optionally previousPublicKeys) below
+    # and helm will create the Secret for you.
+    # RSA private key in PEM format used to sign identity tokens. An invalid key will stop Massdriver from starting.
+    # Generate one with: openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048
+    # signingKey: |-
+    #   -----BEGIN PRIVATE KEY-----
+    #   ...
+    #   -----END PRIVATE KEY-----
+    signingKey: ""
+    # PEM public keys of previous signing keys to keep publishing in the JWKS while rotating keys. Concatenate multiple keys.
+    # previousPublicKeys: |-
+    #   -----BEGIN PUBLIC KEY-----
+    #   ...
+    #   -----END PUBLIC KEY-----
+    previousPublicKeys: ""
+    # Token issuer. Defaults to the Massdriver API URL. Set this if you host the discovery documents somewhere else.
+    issuer: ""
+    # Identity token lifetime in minutes
+    ttlMinutes: 120
+
 ui:
   image:
     repository: massdrivercloud/massdriver-ui
     pullPolicy: IfNotPresent
-    tag: "2.0.7"
+    tag: "2.2.2"
 
   port: 3000
 
@@ -385,7 +361,7 @@ ui:
 # OIDC configuration
 oidc: []
   # This is the OIDC configuration for Massdriver. Uncomment and fill in the values below to enable OIDC
-  # Valid providers are "google", "github", "microsoft" and "okta".
+  # Valid providers are "google", "github", "gitlab", "bitbucket", "microsoft" and "okta".
   # - provider: 
   #   authorizeUrl:
   #   tokenUrl:
@@ -437,6 +413,17 @@ minio:
   enabled: true
   # this assumes that the release name is "massdriver". This value will need to be changed if the release name is different.
   existingSecret: massdriver-minio
+
+  # MinIO no longer publishes public images (the chart's quay.io/minio defaults can't be pulled).
+  # massdrivercloud/minio mirrors cgr.dev/chainguard/minio for linux/amd64 and linux/arm64. That image is built from
+  # Chainguard's maintained MinIO fork (AGPLv3): https://github.com/chainguard-forks/minio
+  # The same image serves the bucket/user setup jobs, since it includes mc and a shell.
+  image:
+    repository: massdrivercloud/minio
+    tag: RELEASE.2026-09-22T19-25-18Z
+  mcImage:
+    repository: massdrivercloud/minio
+    tag: RELEASE.2026-09-22T19-25-18Z
 
   replicas: 2
   resources:
