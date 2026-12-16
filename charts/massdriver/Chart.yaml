@@ -2,6 +2,8 @@ apiVersion: v2
 name: massdriver
 description: Helm chart for deploying Massdriver
 type: application
+icon: https://raw.githubusercontent.com/massdriver-cloud/helm-charts/main/charts/massdriver/icon.png
+
 version: 0.4.3
 appVersion: 2.10.0
 
@@ -47,7 +49,6 @@ annotations:
       description: "UI: Redesigned deployment dialog, repo tabs, runtime pages, event destinations, instance panel tabs, notes, widgets and notification bell."
     - kind: fixed
       description: "UI: Each line shows traffic from its own connection, and a resource's grants list shows every page."
-
 dependencies:
   - name: argo-workflows
     condition: argo-workflows.enabled
