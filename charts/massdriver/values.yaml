@@ -140,6 +140,9 @@ massdriver:
   # How long a user's login session lasts, in hours. Users must log in again after this time, whether they are active or not.
   sessionTtlHours: 720
 
+  # Maximum complexity allowed for a single V2 GraphQL query. Queries above this limit are rejected. Must be at least 1.
+  graphqlMaxComplexity: 10000
+
   replicaCount: 2
 
   image:

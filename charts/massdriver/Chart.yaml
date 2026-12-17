@@ -4,51 +4,15 @@ description: Helm chart for deploying Massdriver
 type: application
 icon: https://raw.githubusercontent.com/massdriver-cloud/helm-charts/main/charts/massdriver/icon.png
 
-version: 0.4.3
+version: 0.4.4
 appVersion: 2.10.0
 
 annotations:
   artifacthub.io/changes: |
     - kind: added
-      description: Several links and remote references can feed one dependency that takes many resources, and moving, copying and forking an instance keeps all of them.
-    - kind: changed
-      description: A dependency that takes one resource and is covered by more than one link stays empty, and a deploy that requires it is refused with an error that names the links.
+      description: The massdriver.graphqlMaxComplexity value sets the maximum complexity allowed for a single V2 GraphQL query, defaulting to 10000.
     - kind: added
-      description: Sign-in with GitLab.com, self-managed GitLab and Bitbucket Cloud, configured as the gitlab and bitbucket oidc providers.
-    - kind: added
-      description: Projects and environments have an icon in the V2 API.
-    - kind: added
-      description: Set MD_DEPLOYMENT_RETENTION_DAYS to prune deployments older than that many days.
-    - kind: added
-      description: Each connection has its own stash, and traffic between two instances is stored there.
-    - kind: fixed
-      description: Copy, promote and fork no longer overwrite the target's $md.enum picks and $md.copyable false values.
-    - kind: fixed
-      description: Deploying an instance whose $md.enum field has no options no longer fails with a server error.
-    - kind: changed
-      description: repo.published names the bundle version it announces.
-    - kind: fixed
-      description: Deleting a component records instance.deleted, unlinking components sends connection.deleted, and deleting a group records each member's removal.
-    - kind: fixed
-      description: The environment deleted event is sent only when the delete succeeds.
-    - kind: fixed
-      description: Alarm states whose message is longer than 255 characters are stored.
-    - kind: fixed
-      description: GCP and Azure resolve notifications record the time the alarm resolved.
-    - kind: added
-      description: "UI: A 3D Constellation view, the default, with a Map view menu to switch back to top-down, and an Inside strip for a selected environment."
-    - kind: added
-      description: "UI: Many dependencies show a resource count on the canvas, and the Dependencies tab lists each resource."
-    - kind: added
-      description: "UI: Selecting or hovering an instance dims everything outside its dependencies and consumers."
-    - kind: added
-      description: "UI: Project and environment icons."
-    - kind: changed
-      description: "UI: A failed sign-in tells you why."
-    - kind: changed
-      description: "UI: Redesigned deployment dialog, repo tabs, runtime pages, event destinations, instance panel tabs, notes, widgets and notification bell."
-    - kind: fixed
-      description: "UI: Each line shows traffic from its own connection, and a resource's grants list shows every page."
+      description: The chart has an icon.
 dependencies:
   - name: argo-workflows
     condition: argo-workflows.enabled
