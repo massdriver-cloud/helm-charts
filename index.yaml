@@ -180,6 +180,32 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: added
+          description: The massdriver.graphqlMaxComplexity value sets the maximum complexity allowed for a single V2 GraphQL query, defaulting to 10000.
+        - kind: added
+          description: The chart has an icon.
+    apiVersion: v2
+    appVersion: 2.10.0
+    created: "2026-12-17T21:41:39.634086338Z"
+    dependencies:
+    - condition: argo-workflows.enabled
+      name: argo-workflows
+      repository: https://argoproj.github.io/argo-helm
+      version: 2.0.18
+    - condition: minio.enabled
+      name: minio
+      repository: file://subcharts/minio
+      version: 5.4.0
+    description: Helm chart for deploying Massdriver
+    digest: 2a58ee64a777dd14143f8838c50793f7ef2e0a653029c6b0d219dd9d9fc61575
+    icon: https://raw.githubusercontent.com/massdriver-cloud/helm-charts/main/charts/massdriver/icon.png
+    name: massdriver
+    type: application
+    urls:
+    - https://github.com/massdriver-cloud/helm-charts/releases/download/massdriver-0.4.4/massdriver-0.4.4.tgz
+    version: 0.4.4
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
           description: Several links and remote references can feed one dependency that takes many resources, and moving, copying and forking an instance keeps all of them.
         - kind: changed
           description: A dependency that takes one resource and is covered by more than one link stays empty, and a deploy that requires it is refused with an error that names the links.
@@ -1719,6 +1745,19 @@ entries:
     version: 0.0.1
   massdriver-alarm-channel:
   - apiVersion: v2
+    created: "2026-12-17T21:41:39.867195191Z"
+    description: Implements Massdriver's "alarm channel" concept by using the Prometheus
+      Operator's [AlertmanagerConfig](https://prometheus-operator.dev/docs/operator/design/#alertmanagerconfig)
+      to create a new route in AlertManager's routing tree for sending all alarms
+      with the proper label (`md_package=<massdriver package name>`) to the proper
+      package-scoped Massdriver webhook.
+    digest: 2c1dd3117fbd407c67ba57128746e0aac85c7de8b8f96ab813d942ba3d454207
+    name: massdriver-alarm-channel
+    type: application
+    urls:
+    - https://github.com/massdriver-cloud/helm-charts/releases/download/massdriver-alarm-channel-0.0.3/massdriver-alarm-channel-0.0.3.tgz
+    version: 0.0.3
+  - apiVersion: v2
     created: "2023-08-19T20:52:56.383516283Z"
     description: Implements Massdriver's "alarm channel" concept by using the Prometheus
       Operator's [AlertmanagerConfig](https://prometheus-operator.dev/docs/operator/design/#alertmanagerconfig)
@@ -2056,4 +2095,4 @@ entries:
     urls:
     - https://github.com/massdriver-cloud/helm-charts/releases/download/ruby-on-rails-0.2.0/ruby-on-rails-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-16T00:59:49.457151192Z"
+generated: "2026-12-17T21:41:39.867528315Z"
