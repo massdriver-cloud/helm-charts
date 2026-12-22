@@ -1,20 +1,26 @@
-# Massdriver Chart 0.4.4
+# Massdriver Chart 0.4.5
 
 **Massdriver:** 2.10.0 · **UI:** 2.2.2
 
-This is a chart-only release. Massdriver and UI images are unchanged from 0.4.3.
+A patch release that lets the Massdriver Role read pods, events and pod logs. Massdriver and UI versions are unchanged.
 
-## Chart
+## Platform
 
-- **Configurable GraphQL query complexity.** A new value, `massdriver.graphqlMaxComplexity`, sets the maximum complexity allowed for a single V2 GraphQL query. Queries above the limit are rejected. It defaults to `10000` and must be at least 1.
-- **Chart icon.** The chart has an icon on Artifact Hub.
+- **Massdriver can read pods, events and pod logs.** The Massdriver Role now includes `get`, `list` and `watch` on `pods` and `events`, and `get` on `pods/log`. Massdriver uses them to follow the pods of a deployment's workflow. The access is read-only and limited to the release namespace.
 
-## Upgrading
+## How to upgrade
 
-- No values changes are required. The default limit is the same as before.
-- To change the limit, set `massdriver.graphqlMaxComplexity`:
+Follow the [standard update steps](https://docs.massdriver.cloud/platform-operations/self-hosted/install#updating-your-installation):
 
-  ```yaml
-  massdriver:
-    graphqlMaxComplexity: 25000
-  ```
+```bash
+helm repo update
+helm upgrade massdriver massdriver/massdriver \
+  -n massdriver \
+  -f values-custom.yaml
+```
+
+No changes to `values-custom.yaml` are required.
+
+## Upgrade notes
+
+- **RBAC change.** The Massdriver Role gains read-only access to `pods`, `events` and `pods/log` in the release namespace. Subchart versions and all values are unchanged.
