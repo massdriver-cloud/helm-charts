@@ -19,7 +19,6 @@ data:
   MD_API_URL: {{ include "massdriver.protocol" . }}://{{ .Values.massdriver.apiSubdomain }}.{{ .Values.domain }}
   MD_DOCS_URL: {{ .Values.massdriver.docsUrl | default "https://docs.massdriver.cloud" | quote }}
   MD_FRONTEND_URL: {{ include "massdriver.protocol" . }}://{{ .Values.massdriver.appSubdomain }}.{{ .Values.domain }}
-  MD_GRAPHQL_V2_MAX_COMPLEXITY: {{ .Values.massdriver.graphqlMaxComplexity | toString | quote }}
   MD_METRICS_SERVER_ENABLED: "{{ .Values.massdriver.metrics.enabled }}"
   MD_METRICS_SERVER_PORT: {{ .Values.massdriver.metrics.port | toString | quote }}
   MD_REPOSITORY_BUCKET: {{ .Values.massdriver.blobStorage.massdriverBucket }}

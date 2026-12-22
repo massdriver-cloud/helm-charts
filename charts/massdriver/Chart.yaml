@@ -4,15 +4,15 @@ description: Helm chart for deploying Massdriver
 type: application
 icon: https://raw.githubusercontent.com/massdriver-cloud/helm-charts/main/charts/massdriver/icon.png
 
-version: 0.4.4
+version: 0.4.5
 appVersion: 2.10.0
 
 annotations:
   artifacthub.io/changes: |
     - kind: added
-      description: The massdriver.graphqlMaxComplexity value sets the maximum complexity allowed for a single V2 GraphQL query, defaulting to 10000.
-    - kind: added
-      description: The chart has an icon.
+      description: The Massdriver Role can read pods, events and pod logs in the release namespace.
+    - kind: removed
+      description: The massdriver.graphqlMaxComplexity value is removed. Massdriver uses its built-in GraphQL query complexity limit.
 dependencies:
   - name: argo-workflows
     condition: argo-workflows.enabled
