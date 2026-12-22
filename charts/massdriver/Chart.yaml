@@ -11,6 +11,8 @@ annotations:
   artifacthub.io/changes: |
     - kind: added
       description: The Massdriver Role can read pods, events and pod logs in the release namespace.
+    - kind: removed
+      description: The massdriver.graphqlMaxComplexity value is removed. Massdriver uses its built-in GraphQL query complexity limit.
 dependencies:
   - name: argo-workflows
     condition: argo-workflows.enabled
